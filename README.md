@@ -1,7 +1,7 @@
 # Simple Reader: A2, Unit 4, Lesson 2 (Restaurant Complaints)
 
 ## Run locally
-    python3 -m http.server 8000
+    python -m http.server 8000
 Open http://localhost:8000/reader.html. No build step. Internet is needed for the reader's Tailwind CDN, fonts and videos.
 
 ## Structure
