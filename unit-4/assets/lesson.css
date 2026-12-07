@@ -1,0 +1,73 @@
+:root{--green:#15402d;--tan:#af916a;--paper:#f8f9fa;--card:#fff;--ink:#16130f;--bg:var(--tan);--title:var(--ink)}
+:root.dark{--green:#9fd4b8;--tan:#2b2419;--paper:#12211a;--card:#1d2a24;--ink:#f4f1eb}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 clamp(.95rem,.85rem + .35vw,1.15rem)/1.5 Cairo,system-ui,sans-serif}
+body:has(.light,.slide-cover){--bg:var(--paper);--title:var(--green)}
+#app{min-height:100vh;max-width:1200px;margin:auto;padding:clamp(1rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+h1,h2{font-family:'ITC Avant Garde Gothic Pro','League Spartan','Century Gothic',sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(1.8rem,4.5vw,3.2rem);color:var(--title)}h2{font-size:1.25rem}
+header p{margin:.4rem 0 0}.label{margin:0 0 .25rem}
+.card{background:var(--card);border:0;border-radius:12px;padding:1rem 1.25rem;margin:0;min-width:0}
+.big{font-size:1.2em}li{margin:.35rem 0}
+.slide-cover{border-left:clamp(14px,16vw,240px) solid #15402d;max-width:none!important;color:var(--green)}
+.slide-cover h1{font-weight:400;font-size:clamp(2.6rem,10vw,7rem);max-width:9ch}
+.kicker{display:grid;text-align:center;font-weight:700}
+.split{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.stack{display:flex;flex-direction:column;gap:.75rem}
+.grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.dialogue{list-style:none}
+figure{margin:0}figure img,figure iframe{display:block;width:100%;border:0;border-radius:12px}figure iframe{aspect-ratio:16/9}
+figure.video-2{max-width:280px;justify-self:center}figure.video-2 iframe{aspect-ratio:9/16}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.45rem .6rem;border-bottom:1px solid #8885;text-align:left}
+button,input,textarea{font:inherit;color:inherit}
+.btn,.chip,input,textarea{background:var(--card);border:2px solid #8886;border-radius:8px;padding:.4rem .8rem;margin:.2rem;min-height:44px}
+button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.btn{align-self:flex-start}.chip{text-align:left}.picked{border-color:#2563eb;background:#2563eb;color:#fff}
+.ok{border-color:#16a34a!important;background:#16a34a33!important}.no{border-color:#dc2626!important;background:#dc262633!important}
+.word,.target-name{background:none;border:0;padding:0;font-weight:700;text-align:left;min-height:44px}
+.target{cursor:pointer}.target .chip{display:block;width:calc(100% - .4rem)}
+.answer{min-height:60px;border-bottom:3px solid #8888}
+.status{margin:0;min-height:1.5em;font-weight:700}.good{color:#16a34a}
+legend{float:left;width:100%;font-weight:700;margin-bottom:.4rem}legend+*{clear:both}
+.phrase img{width:100%;max-width:320px;display:block;margin:0 auto .5rem;border-radius:8px}
+.phrase .chip{display:block;width:100%;margin:.3rem 0}
+.p1{border-top:8px solid #b91c1c}.p2{border-top:8px solid #3f6b32}.p3{border-top:8px solid #5b2a75}
+textarea{width:100%;margin:0;resize:vertical}
+@media(max-width:700px){.slide-sort .bank{position:sticky;top:0;z-index:1;max-height:38vh;overflow:auto;background:var(--bg)}}
+
+/* Layouts matched to the Canva slides */
+.slide-cover h1,.n2 h1{font-family:'ITC Avant Garde Gothic Pro',Questrial,'Century Gothic',sans-serif;font-weight:400}
+.n2{border-left:clamp(10px,3.6vw,53px) solid #15402d;max-width:none!important;justify-content:flex-start}
+.n2 h1{font-size:clamp(2.4rem,6vw,5.5rem);max-width:8ch;line-height:.95}
+.n2 header p{text-decoration:underline;margin-top:2.5rem}
+.n2 .card,.n4 .card,.slide-video .card,.slide-quiz .card,.slide-listening .card,.slide-writing .card{background:none;padding-block:.25rem}
+.n2 .card,.n2 header p{margin-left:clamp(0px,8vw,110px)}
+#app:not(.slide-cover,.n2) h1{font-size:clamp(1.25rem,2vw,1.75rem)}
+.n4 header p{text-align:center;text-decoration:underline;font-weight:700;margin-top:3rem}
+.n4 .card{align-self:center}
+.slide-video figure{order:0}.slide-video .dialogue{font-weight:700;padding-left:0}
+.n9 header{text-align:right}
+.slide-end{text-align:center;align-items:center}.slide-end h1{font:400 1.4rem Cairo,sans-serif}
+.slide-table table{border-radius:0;background:var(--card)}
+.slide-table thead th{color:#7c3aed}.slide-table td,.slide-table th{display:table-cell}
+.slide-table tr>*{border:1px solid #8883}
+.mic{width:120px;height:140px;border:0;background:center/contain no-repeat transparent;justify-self:center;align-self:center}
+.phrase h2{margin:-1rem -1.25rem 0;padding:.8rem 1.25rem;color:#fff;text-transform:uppercase}
+.p1 h2{background:#b91c1c}.p2 h2{background:#3f6b32}.p3 h2{background:#5b2a75}
+.n12 header{text-align:center}
+@media(min-width:900px){
+ #app.slide-table,#app.slide-quiz,#app.slide-writing{display:grid;grid-template-columns:1fr 2fr;align-content:center;align-items:start}
+ .slide-table header,.slide-table .mic{grid-column:1}
+ .slide-table table{grid-column:2;grid-row:1/span 2}
+ .slide-writing .split{grid-template-columns:1fr 1fr}
+}
+.slide-table th,.slide-table td{padding:.15rem .6rem}.slide-table .word{min-height:32px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.5rem;align-items:start}
+.match-bank{display:grid;gap:.4rem;border:2px solid #0006;border-radius:10px;padding:.4rem;min-height:100px}
+.tile{border:3px solid #0000;border-radius:6px;color:#fff;padding:.3rem .4rem;font-size:.85rem;line-height:1.25;width:100%;min-height:64px}
+.tile.picked{border-color:#fff;outline:3px solid #000}.tile:disabled{color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.75rem;align-items:center;margin-bottom:.5rem}.row p{margin:0}
+.box{min-height:80px;border:2px solid #0007;border-radius:6px;background:var(--card);padding:3px;display:grid;align-items:center;cursor:pointer}
+.box.ok,.box.no{border-width:5px}
+@media(max-width:700px){.match{grid-template-columns:1fr}.row{grid-template-columns:1fr}.match-bank{position:sticky;top:0;z-index:1;max-height:38vh;overflow:auto;background:var(--bg)}}
